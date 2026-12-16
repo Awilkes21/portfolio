@@ -1,9 +1,8 @@
 import { track } from "@vercel/analytics";
 
-type OutboundClickTarget =
+export type OutboundClickTarget =
   | "contact"
   | "footer_source"
-  | "hero"
   | "project_demo"
   | "project_source"
   | "resume";

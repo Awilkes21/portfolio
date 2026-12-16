@@ -1,25 +1,41 @@
-import { trackOutboundClick } from "@/lib/analytics";
+import { profile } from "@/data/profile";
+import { OutboundLink } from "./OutboundLink";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-slate-400">
-      <p className="body-text">
-        {"\u00A9"} {new Date().getFullYear()} Andrew Wilkes. Built with Next.js and
-        Tailwind CSS.{" "}
-        <a
-          className="accent-text font-semibold hover:underline"
-          href="https://github.com/Awilkes21/portfolio"
-          onClick={() =>
-            trackOutboundClick("footer_source", {
-              url: "https://github.com/Awilkes21/portfolio"
-            })
-          }
-          rel="noreferrer"
-          target="_blank"
-        >
-          Source
-        </a>
-      </p>
+    <footer className="site-footer" id="contact">
+      <div className="container">
+        <div className="footer-main">
+          <div>
+            <h2>Get in touch</h2>
+            <OutboundLink className="footer-email" href={`mailto:${profile.email}`} event="contact">
+              {profile.email}
+            </OutboundLink>
+          </div>
+          <nav aria-label="Profile links">
+            <OutboundLink href={profile.github} event="contact" properties={{ label: "GitHub" }}>
+              GitHub <span aria-hidden="true">↗</span>
+            </OutboundLink>
+            <OutboundLink href={profile.linkedIn} event="contact" properties={{ label: "LinkedIn" }}>
+              LinkedIn <span aria-hidden="true">↗</span>
+            </OutboundLink>
+            <OutboundLink
+              href={profile.resume}
+              event="resume"
+              properties={{ location: "footer" }}
+              aria-label="Résumé (PDF)"
+            >
+              Résumé <span aria-hidden="true">↗</span>
+            </OutboundLink>
+          </nav>
+        </div>
+        <div className="footer-credit">
+          <small>© {new Date().getFullYear()} {profile.name}</small>
+          <OutboundLink href={profile.source} event="footer_source">
+            Site source <span aria-hidden="true">↗</span>
+          </OutboundLink>
+        </div>
+      </div>
     </footer>
   );
 }

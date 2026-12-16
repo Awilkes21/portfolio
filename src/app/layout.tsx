@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { profile } from "@/data/profile";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 const title = "Andrew Wilkes | Software Engineer";
-const description =
-  "Full-stack software engineer building reliable web applications, data-rich interfaces, and practical tools for technical teams.";
+const description = profile.description;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title,
+  title: { default: title, template: "%s | Andrew Wilkes" },
   description,
+  alternates: { canonical: "/" },
   authors: [{ name: "Andrew Wilkes" }],
   creator: "Andrew Wilkes",
   openGraph: {
@@ -45,7 +48,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <Header />
         {children}
+        <Footer />
         <Analytics />
         <SpeedInsights />
       </body>

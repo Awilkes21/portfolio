@@ -1,73 +1,105 @@
-export type Project = {
-  category: string;
-  title: string;
-  description: string;
-  techStack: string[];
-  highlights: string[];
-  githubUrl?: string;
-  demoUrl?: string;
+type EngineeringSection = {
+  heading: string;
+  body: string;
 };
 
-export const projects: Project[] = [
+export type ProjectStudy = {
+  slug: string;
+  name: string;
+  title: string;
+  summary: string;
+  stack: string;
+  source: string;
+  demo?: string;
+  sections: EngineeringSection[];
+};
+
+export const relay: ProjectStudy = {
+  slug: "relay",
+  name: "Relay",
+  title: "A workspace for baseball analysis",
+  summary:
+    "Explore pitch-level Statcast data, compare a pitcher across seasons, or see how two pitchers differ in movement and location.",
+  stack: "React, TypeScript, FastAPI, DuckDB",
+  source: "https://github.com/Awilkes21/Relay",
+  demo: "https://relay-pfvu.onrender.com/",
+  sections: [
+    {
+      heading: "From a question to a comparison",
+      body: "Relay lets you start with a question like “How did Tarik Skubal’s pitch mix change from 2024 to 2025?” A plain-language query can open a filtered view in Pitch Explorer or Compare, where you can adjust the date range and pitch types yourself."
+    },
+    {
+      heading: "Keep ingestion out of the request path",
+      body: "Ingestion writes pitch-level Statcast data to a local Parquet cache. FastAPI uses DuckDB to query that cache, so moving between filters in the React interface doesn’t require another request to Statcast. The hosted demo ships with a curated dataset."
+    },
+    {
+      heading: "Validate the action before querying",
+      body: "The query entry turns a question into a structured research action. Built-in rules work on their own, with an optional local language model for more flexible phrasing. Both paths use the same validation and query code. The action supplies parameters to existing queries."
+    },
+    {
+      heading: "Show the sample behind the change",
+      body: "The Compare view puts pitch counts alongside movement, location, and usage changes. It flags low counts by pitch type. That matters for a pitch like a splitter that only appeared a few times in either window."
+    }
+  ]
+};
+
+const axiom: ProjectStudy = {
+  slug: "axiom",
+  name: "Axiom",
+  title: "Scheduling for esports teams",
+  summary:
+    "Teams find practice opponents, schedule scrims, manage rosters, and see changes to invites and calendars as they happen.",
+  stack: "Next.js, Express, PostgreSQL, WebSockets",
+  source: "https://github.com/Awilkes21/axiom",
+  sections: [
+    {
+      heading: "A scrim has a state",
+      body: "A practice match starts as a pending invitation tied to two teams and a time. The Express API handles the workflow and stores its state in PostgreSQL. Players can browse open practice requests or work from their team's calendar."
+    },
+    {
+      heading: "Save the change, then tell the other team",
+      body: "The API writes the scrim before publishing an event to a separate WebSocket service. The live notification is best-effort. If publication fails, the saved invitation is still available the next time the client fetches the schedule."
+    },
+    {
+      heading: "Run the services together",
+      body: "Docker Compose runs the Next.js frontend, Express API, WebSocket service, and PostgreSQL. Nginx routes browser traffic to the right service under one origin. CI builds the stack, checks service health, and runs backend tests."
+    }
+  ]
+};
+
+const leftovers: ProjectStudy = {
+  slug: "leftovers",
+  name: "Leftovers",
+  title: "Recipe search by ingredient",
+  summary:
+    "A senior capstone team project for finding recipes with ingredients you have and saving your preferences.",
+  stack: "Python, Flask, Elasticsearch, SQLite",
+  source: "https://github.com/ArnaudCabello/CSE5914Leftovers",
+  sections: [
+    {
+      heading: "Search with a partial pantry",
+      body: "A recipe can be useful even if you’re missing ingredients. Flask sends ingredient terms and optional tag filters to Elasticsearch, which returns candidate recipes. The app then ranks those candidates by the share of each recipe’s ingredients that appear in the search."
+    },
+    {
+      heading: "Make the match visible",
+      body: "The ranking gives the results page a percentage it can show alongside each recipe. It also favors shorter recipes when they contain a larger share of the ingredients entered. The team built account and preference features around that search workflow."
+    }
+  ]
+};
+
+export const projectStudies = [relay, axiom, leftovers];
+
+export const earlierProjects = [
   {
-    category: "Analytics",
-    title: "Relay",
+    name: "CSE3902 Zelda Game",
     description:
-      "A baseball analytics workspace for comparing pitcher and team behavior across time, built around fast local data exploration.",
-    techStack: ["TypeScript", "React", "Vite", "Python", "FastAPI", "DuckDB"],
-    highlights: [
-      "Pairs a React and TypeScript interface with a FastAPI data service",
-      "Uses local baseball data ingestion to support repeatable analysis and visual comparison"
-    ],
-    githubUrl: "https://github.com/Awilkes21/Relay",
-    demoUrl: "https://relay-pfvu.onrender.com/"
+      "A five-person C# course project. I worked on the HUD and save/load support.",
+    source: "https://github.com/Awilkes21/CSE3902-Zelda-Game"
   },
   {
-    category: "Product",
-    title: "Axiom",
+    name: "Global Natural Stones",
     description:
-      "A full-stack esports operations platform for coordinating scrims, schedules, team discovery, and player profiles.",
-    techStack: ["JavaScript", "TypeScript", "Docker", "PostgreSQL", "WebSockets"],
-    highlights: [
-      "Implements real-time scrim invites, notifications, shared calendars, and profile workflows",
-      "Runs as a multi-service Docker Compose app with frontend, backend, websocket, and database services"
-    ],
-    githubUrl: "https://github.com/Awilkes21/axiom"
-  },
-  {
-    category: "Capstone",
-    title: "Leftovers",
-    description:
-      "A capstone team project for recipe recommendation, built as a full-stack app for searching recipes and saving user preferences.",
-    techStack: ["Python", "Flask", "JavaScript", "HTML/CSS", "Elasticsearch", "SQLite", "Docker"],
-    highlights: [
-      "Built with a team as a senior capstone project",
-      "Combined recipe search, authentication, saved preferences, and personalized recommendations"
-    ],
-    githubUrl: "https://github.com/ArnaudCabello/CSE5914Leftovers"
-  },
-  {
-    category: "Game",
-    title: "CSE3902 Zelda Game",
-    description:
-      "A C# game project recreating a level from The Legend of Zelda (1987) as part of a five-person team.",
-    techStack: ["C#"],
-    highlights: [
-      "Contributed gameplay systems including HUD behavior and save/load support",
-      "Shows collaborative game development, input handling, and state management"
-    ],
-    githubUrl: "https://github.com/Awilkes21/CSE3902-Zelda-Game"
-  },
-  {
-    category: "Desktop",
-    title: "Global Natural Stones",
-    description:
-      "An Electron desktop application built with a small team for a local business partnership.",
-    techStack: ["Electron", "JavaScript", "HTML/CSS"],
-    highlights: [
-      "Focused on packaging business workflows into a local desktop experience",
-      "Developed collaboratively and later archived to GitHub as a public source snapshot"
-    ],
-    githubUrl: "https://github.com/Awilkes21/GlobalNaturalStones"
+      "An Electron desktop app that I built with a small team for a local business.",
+    source: "https://github.com/Awilkes21/GlobalNaturalStones"
   }
 ];
