@@ -125,7 +125,7 @@ img { display: block; max-width: 100%; height: auto; }
   grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.39fr);
   align-items: end;
   column-gap: clamp(2rem, 6vw, 6rem);
-  padding-block: clamp(3rem, 6.1vw, 5.5rem) clamp(3rem, 4.5vw, 4.25rem);
+  padding-block: clamp(2.65rem, 5vw, 4.5rem) clamp(2.6rem, 3.6vw, 3.4rem);
 }
 
 .kicker {
@@ -138,8 +138,8 @@ img { display: block; max-width: 100%; height: auto; }
 
 .intro h1, .study-header h1, .not-found h1 {
   color: var(--ink);
-  font: 400 clamp(3.375rem, 7.6vw, 6.5rem)/0.98 var(--serif);
-  letter-spacing: -0.072em;
+  font: 400 clamp(3.375rem, 7.4vw, 6.1rem)/1 var(--serif);
+  letter-spacing: -0.058em;
 }
 
 .intro h1 { margin-top: 0.62rem; }
@@ -204,7 +204,7 @@ img { display: block; max-width: 100%; height: auto; }
   grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(1.6rem, 5.8vw, 5rem);
-  padding-block: 1.7rem 2rem;
+  padding-block: 1.4rem 1.65rem;
 }
 
 .feature-copy { padding-top: clamp(0.2rem, 2.2vw, 1.8rem); }
@@ -268,6 +268,8 @@ img { display: block; max-width: 100%; height: auto; }
   font-size: 0.8125rem;
   line-height: 1.5;
 }
+
+.relay-figure figcaption a, .pitch-mix figcaption a { color: var(--accent); }
 
 .project-row {
   display: grid;
@@ -476,8 +478,8 @@ img { display: block; max-width: 100%; height: auto; }
 
 @media (max-width: 700px) {
   .intro, .feature, .split-section { grid-template-columns: minmax(0, 1fr); }
-  .intro { gap: 1.6rem; padding-block: 2.55rem 2.4rem; }
-  .intro h1 { font-size: clamp(2.95rem, 11vw, 4.7rem); }
+  .intro { gap: 1.25rem; padding-block: 1.95rem 1.85rem; }
+  .intro h1 { font-size: clamp(2.8rem, 10vw, 4.05rem); }
   .intro-lead { margin-top: 0.85rem; }
   .intro-links { margin-top: 0.65rem; }
   .intro-current { margin-block: 0; }

@@ -99,7 +99,10 @@ export default async function StudyPage({ params }: StudyPageProps) {
                     height={369}
                     sizes="(max-width: 740px) 88vw, 660px"
                   />
-                  <figcaption>Kevin Gausman’s 2025 pitch mix in the Pitcher Profile view.</figcaption>
+                  <figcaption>
+                    Kevin Gausman’s 2025 pitch mix in the Pitcher Profile view.{" "}
+                    <a href="/projects/relay-pitch-mix.webp">View the full-size chart</a>.
+                  </figcaption>
                 </figure>
               )}
             </section>

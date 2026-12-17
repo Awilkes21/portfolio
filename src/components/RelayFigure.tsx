@@ -10,10 +10,18 @@ export function RelayFigure({ inStudy = false }: { inStudy?: boolean }) {
           width={1160}
           height={614}
           sizes={inStudy ? "(max-width: 800px) 88vw, 790px" : "(max-width: 700px) 88vw, 540px"}
-          preload={!inStudy}
+          preload
         />
       </div>
-      <figcaption>Tarik Skubal’s pitch movement and location, April–May 2024 vs. 2025.</figcaption>
+      <figcaption>
+        Comparing Tarik Skubal’s pitch movement and location from April 1 to June 1 in 2024 and 2025.
+        {inStudy && (
+          <>
+            {" "}
+            <a href="/projects/relay-compare.webp">View the full-size comparison</a>.
+          </>
+        )}
+      </figcaption>
     </figure>
   );
 }

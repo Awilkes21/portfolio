@@ -17,7 +17,7 @@ export const experiences = [
   {
     company: "Radiance Technologies",
     role: "Software Engineer Intern",
-    period: "Summers 2021 and 2022",
+    period: "May–Aug 2021 and 2022",
     description:
       "I built frontend features for a modeling and simulation web app and created a documentation site for the team’s React components."
   }

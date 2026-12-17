@@ -26,7 +26,7 @@ export const relay: ProjectStudy = {
   sections: [
     {
       heading: "From a question to a comparison",
-      body: "Relay lets you start with a question like “How did Tarik Skubal’s pitch mix change from 2024 to 2025?” A plain-language query can open a filtered view in Pitch Explorer or Compare, where you can adjust the date range and pitch types yourself."
+      body: "Enter “Compare Kevin Gausman and Dylan Cease in 2025” and Relay opens Compare with the pitchers and season selected. A narrower query like “Gausman pitch mix 2025” opens the Pitcher Profile, where you can see how his pitch usage changed game by game."
     },
     {
       heading: "Keep ingestion out of the request path",
@@ -78,11 +78,11 @@ const leftovers: ProjectStudy = {
   sections: [
     {
       heading: "Search with a partial pantry",
-      body: "A recipe can be useful even if you’re missing ingredients. Flask sends ingredient terms and optional tag filters to Elasticsearch, which returns candidate recipes. The app then ranks those candidates by the share of each recipe’s ingredients that appear in the search."
+      body: "A recipe can be useful even if you’re missing ingredients. Flask sends ingredient terms and optional tag filters to Elasticsearch, which returns up to 100 candidate recipes. The app then ranks those candidates by the share of each recipe’s ingredients that appear in the search."
     },
     {
       heading: "Make the match visible",
-      body: "The ranking gives the results page a percentage it can show alongside each recipe. It also favors shorter recipes when they contain a larger share of the ingredients entered. The team built account and preference features around that search workflow."
+      body: "The results show the match as a percentage. Two matching ingredients cover half of a four-ingredient recipe, but only a quarter of an eight-ingredient recipe. That keeps the ranking focused on how much of a recipe you already have. The team built account and preference features around the search."
     }
   ]
 };

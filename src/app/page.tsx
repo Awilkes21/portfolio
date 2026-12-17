@@ -15,7 +15,7 @@ export default function Home() {
           <p className="kicker">Software engineer</p>
           <h1 id="name">{profile.name}</h1>
           <p className="intro-lead">
-            I build web apps for exploring simulation data and automate the steps around that work.
+            I build web tools for exploring simulation results and moving data between engineering systems.
           </p>
           <div className="intro-links">
             <OutboundLink href={`mailto:${profile.email}`} event="contact" properties={{ location: "intro" }}>
@@ -29,14 +29,14 @@ export default function Home() {
             </OutboundLink>
           </div>
         </div>
-        <aside className="intro-current" aria-label="Current work">
+        <div className="intro-current">
           <p className="kicker">Current role</p>
           <p className="current-company">{currentRole.company}</p>
           <p className="current-role">{currentRole.role}</p>
           <a className="plain-link" href="#experience">
             Employment history <span aria-hidden="true">↓</span>
           </a>
-        </aside>
+        </div>
       </section>
 
       <section className="home-section work-section" id="projects" aria-labelledby="work-heading">
@@ -111,9 +111,9 @@ export default function Home() {
         <h2 className="section-heading" id="about-heading">About</h2>
         <div>
           <p>
-            I have a B.S. in Computer Science from The Ohio State University. I like working on both
-            sides of a data tool, from deciding what to keep in the dataset to building the screens
-            people use to explore it.
+            I studied computer science at The Ohio State University, where I earned my B.S. Outside
+            of simulation work, I’ve built scheduling tools for esports teams and a baseball
+            research app around pitch-tracking data.
           </p>
           <p>
             <OutboundLink className="plain-link" href={profile.resume} event="resume" properties={{ location: "about" }}>

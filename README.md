@@ -2,16 +2,16 @@
 
 Live site: https://awilkes.dev
 
-A personal developer portfolio for Andrew Wilkes. The site showcases selected
-software projects, professional experience, technical skills, and contact links.
-Portfolio content is stored in TypeScript data files under `src/data` so project,
-experience, and skills entries are easy to edit without touching page layout.
+A personal site for Andrew Wilkes with selected engineering work, case studies,
+employment history, and contact links. Projects and their case studies live in
+`src/data/projects.ts`. Roles and profile details are in `src/data/experience.ts`
+and `src/data/profile.ts`. The design and review log is in [REDESIGN.md](REDESIGN.md).
 
 ## Tech Stack
 
 - Next.js App Router
 - TypeScript
-- Tailwind CSS
+- CSS
 - ESLint
 - npm
 
@@ -53,12 +53,9 @@ Speed Insights is integrated with `@vercel/speed-insights`. Enable Speed
 Insights from the Vercel project dashboard to monitor Core Web Vitals and
 real-user performance metrics.
 
-After the first deploy, set this Vercel environment variable to the live site
-URL so Open Graph and social preview metadata use the public domain:
+The site uses `https://awilkes.dev` for canonical URLs, social metadata, and the
+sitemap. Set this variable if the canonical domain changes:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-deployed-domain.com
 ```
-
-Local development does not require this variable; the app falls back to
-`http://localhost:3000`.
