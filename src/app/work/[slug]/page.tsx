@@ -50,8 +50,8 @@ export default async function StudyPage({ params }: StudyPageProps) {
 
   return (
     <main className="container study-page" id="main-content" tabIndex={-1}>
-      <Link className="plain-link back-link" href="/#projects">
-        <span aria-hidden="true">←</span> Selected work
+      <Link className="plain-link back-link" href="/">
+        <span aria-hidden="true">←</span> Andrew Wilkes
       </Link>
       <article>
         <header className="study-header">
@@ -73,13 +73,13 @@ export default async function StudyPage({ params }: StudyPageProps) {
           </div>
         </header>
 
-        {slug === "relay" && <RelayFigure inStudy />}
+        {slug === "relay" && <RelayFigure />}
         {slug === "axiom" && (
           <figure className="event-figure">
-            <figcaption>How a scrim invite reaches the other team</figcaption>
+            <figcaption>How a practice invitation reaches the other team</figcaption>
             <ol className="event-sequence">
               <li><strong>Express</strong><span>Receives the invite</span></li>
-              <li><strong>PostgreSQL</strong><span>Stores the scrim</span></li>
+              <li><strong>PostgreSQL</strong><span>Saves the invitation</span></li>
               <li><strong>WebSocket service</strong><span>Broadcasts the update</span></li>
             </ol>
           </figure>
@@ -90,6 +90,12 @@ export default async function StudyPage({ params }: StudyPageProps) {
             <section key={section.heading}>
               <h2>{section.heading}</h2>
               <p>{section.body}</p>
+              {slug === "leftovers" && sectionIndex === 1 && (
+                <div className="match-example">
+                  <span>2 of 4 ingredients = 50%</span>
+                  <span>2 of 8 ingredients = 25%</span>
+                </div>
+              )}
               {slug === "relay" && sectionIndex === 0 && (
                 <figure className="pitch-mix">
                   <Image
@@ -115,7 +121,7 @@ export default async function StudyPage({ params }: StudyPageProps) {
         </Link>
         {nextProject && (
           <Link className="plain-link" href={`/work/${nextProject.slug}`}>
-            Next project · {nextProject.name} <span aria-hidden="true">→</span>
+            {nextProject.name} <span aria-hidden="true">→</span>
           </Link>
         )}
       </nav>

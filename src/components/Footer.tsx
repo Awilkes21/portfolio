@@ -6,12 +6,10 @@ export function Footer() {
     <footer className="site-footer" id="contact">
       <div className="container">
         <div className="footer-main">
-          <div>
-            <h2>Get in touch</h2>
-            <OutboundLink className="footer-email" href={`mailto:${profile.email}`} event="contact">
-              {profile.email}
-            </OutboundLink>
-          </div>
+          <h2>Contact</h2>
+          <OutboundLink className="footer-email" href={`mailto:${profile.email}`} event="contact">
+            {profile.email}
+          </OutboundLink>
           <nav aria-label="Profile links">
             <OutboundLink href={profile.github} event="contact" properties={{ label: "GitHub" }}>
               GitHub <span aria-hidden="true">↗</span>

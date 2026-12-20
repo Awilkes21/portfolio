@@ -12,12 +12,11 @@ export default function Icon() {
         justifyContent: "center",
         width: "100%",
         height: "100%",
-        background: "#8d352b",
-        color: "#fff6eb",
-        fontSize: 12,
-        fontWeight: 700
+        background: "#9e301e",
+        color: "#f7f3e9",
+        fontSize: 26
       }}>
-        AW
+        §
       </div>
     ),
     size
