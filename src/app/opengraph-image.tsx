@@ -26,7 +26,7 @@ export default function Image() {
           Software Engineer
         </div>
         <div style={{ fontSize: 37, marginTop: 64, paddingTop: 30, borderTop: "2px solid #101114" }}>
-          Web applications and APIs with React, Node.js, and Python
+          Simulation tools, web applications and backend services
         </div>
       </div>
     ),

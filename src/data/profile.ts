@@ -1,6 +1,6 @@
 export const profile = {
   name: "Andrew Wilkes",
-  description: "Andrew Wilkes is a software engineer building web applications and APIs with React, Node.js, and Python.",
+  description: "Andrew Wilkes builds simulation tools, web applications and backend services. His projects span esports, baseball analytics and game development.",
   email: "awilkes.dev@gmail.com",
   github: "https://github.com/Awilkes21",
   linkedIn: "https://www.linkedin.com/in/andrewdwilkes/",

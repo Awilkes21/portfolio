@@ -1,10 +1,16 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { HomeSectionLink } from "@/components/HomeSectionLink";
 import { OutboundLink } from "@/components/OutboundLink";
-import { RelayFigure } from "@/components/RelayFigure";
-import { projectStudies } from "@/data/projects";
+import { EngineDiagram, Gameplay } from "@/components/ChainReaction";
+import { BotResults } from "@/components/BotResults";
+import { ProjectFigure } from "@/components/ProjectFigure";
+import { QueueResults } from "@/components/QueueResults";
+import { parseBotResults } from "@/lib/bot-results";
+import { projectStudies, type EngineeringSection } from "@/data/projects";
 
 type StudyPageProps = { params: Promise<{ slug: string }> };
 
@@ -20,23 +26,41 @@ export async function generateMetadata({ params }: StudyPageProps): Promise<Meta
 
   if (!project) return {};
 
+  const title = `${project.name} · ${project.title}`;
   return {
-    title: project.name,
-    description: project.summary,
+    title,
+    description: project.preview,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
-      title: `${project.name} | Andrew Wilkes`,
-      description: project.summary,
+      title,
+      description: project.preview,
       url: `/work/${project.slug}`,
       images: [{ url: "/opengraph-image", width: 1200, height: 630 }]
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.name} | Andrew Wilkes`,
-      description: project.summary,
+      title,
+      description: project.preview,
       images: ["/opengraph-image"]
     }
   };
+}
+
+function StudyFigure({ figure }: { figure: EngineeringSection["figure"] }) {
+  switch (figure) {
+    case undefined:
+      return null;
+    case "engine":
+      return <EngineDiagram />;
+    case "queue-results":
+      return <QueueResults />;
+    case "bot-results": {
+      const csv = readFileSync(join(process.cwd(), "public/projects/chain-reaction/results.csv"), "utf8");
+      return <BotResults study={parseBotResults(csv)} />;
+    }
+    default:
+      return <ProjectFigure image={figure} />;
+  }
 }
 
 export default async function StudyPage({ params }: StudyPageProps) {
@@ -50,75 +74,66 @@ export default async function StudyPage({ params }: StudyPageProps) {
 
   return (
     <main className="container study-page" id="main-content" tabIndex={-1}>
-      <Link className="plain-link back-link" href="/">
-        <span aria-hidden="true">←</span> Andrew Wilkes
-      </Link>
+      <HomeSectionLink className="plain-link back-link" section="projects">
+        <span aria-hidden="true">←</span> Projects
+      </HomeSectionLink>
       <article>
         <header className="study-header">
           <h1>{project.name}</h1>
-          <p className="study-subtitle">{project.title}</p>
-          <p className="study-lead">{project.summary}</p>
-          <div className="study-meta">
-            <p>{project.stack}</p>
+          <div className="study-intro">
+            <p className="study-subtitle">{project.title}</p>
+            <p className="study-lead">{project.summary}</p>
+          </div>
+          <p className="stack">{project.stack}</p>
+          {(project.source || project.download || project.demo) && (
             <div className="project-actions">
-              <OutboundLink className="plain-link" href={project.source} event="project_source" properties={{ project: project.name }}>
-                Source code <span aria-hidden="true">↗</span>
-              </OutboundLink>
+              {project.source && (
+                <OutboundLink className="plain-link" href={project.source} event="project_source" properties={{ project: project.name }}>
+                  {project.sourceLabel ?? "View on GitHub"} <span aria-hidden="true">↗</span>
+                </OutboundLink>
+              )}
+              {project.download && (
+                <a className="plain-link" href={project.download} download>
+                  Download for Windows · 75 MB <span aria-hidden="true">↓</span>
+                </a>
+              )}
               {project.demo && (
-                <OutboundLink className="plain-link" href={project.demo} event="project_demo" properties={{ project: project.name }}>
-                  Live demo <span aria-hidden="true">↗</span>
+                <OutboundLink className="plain-link" href={project.demo.url} event="project_demo" properties={{ project: project.name }}>
+                  {project.demo.label} <span aria-hidden="true">↗</span>
                 </OutboundLink>
               )}
             </div>
-          </div>
+          )}
         </header>
 
-        {slug === "relay" && <RelayFigure />}
-        {slug === "axiom" && (
-          <figure className="event-figure">
-            <figcaption>How a practice invitation reaches the other team</figcaption>
-            <ol className="event-sequence">
-              <li><strong>Express</strong><span>Receives the invite</span></li>
-              <li><strong>PostgreSQL</strong><span>Saves the invitation</span></li>
-              <li><strong>WebSocket service</strong><span>Broadcasts the update</span></li>
-            </ol>
-          </figure>
+        {project.cover === "gameplay" ? <Gameplay /> : project.cover && (
+          <ProjectFigure image={project.cover} lead />
         )}
 
         <div className="study-body">
-          {project.sections.map((section, sectionIndex) => (
+          {project.sections.map((section) => (
             <section key={section.heading}>
               <h2>{section.heading}</h2>
-              <p>{section.body}</p>
-              {slug === "leftovers" && sectionIndex === 1 && (
-                <div className="match-example">
-                  <span>2 of 4 ingredients = 50%</span>
-                  <span>2 of 8 ingredients = 25%</span>
-                </div>
-              )}
-              {slug === "relay" && sectionIndex === 0 && (
-                <figure className="pitch-mix">
-                  <Image
-                    src="/projects/relay-pitch-mix.webp"
-                    alt="Line chart of four-seam fastball, splitter, and slider usage over the 2025 season"
-                    width={674}
-                    height={369}
-                    sizes="(max-width: 740px) 88vw, 660px"
-                  />
-                  <figcaption>
-                    Kevin Gausman’s 2025 pitch mix in the Pitcher Profile view.{" "}
-                    <a href="/projects/relay-pitch-mix.webp">View the full-size chart</a>.
-                  </figcaption>
-                </figure>
-              )}
+              <p>
+                {section.body}
+                {section.evidence && (
+                  <>
+                    {" "}
+                    <OutboundLink href={section.evidence.url} event="project_source" properties={{ project: project.name }}>
+                      {section.evidence.label} <span aria-hidden="true">↗</span>
+                    </OutboundLink>
+                  </>
+                )}
+              </p>
+              <StudyFigure figure={section.figure} />
             </section>
           ))}
         </div>
       </article>
-      <nav className="study-nav" aria-label="More work">
-        <Link className="plain-link" href="/#projects">
-          <span aria-hidden="true">←</span> All projects
-        </Link>
+      <nav className="study-nav" aria-label="Project navigation">
+        <HomeSectionLink className="plain-link" section="projects">
+          <span aria-hidden="true">←</span> Projects
+        </HomeSectionLink>
         {nextProject && (
           <Link className="plain-link" href={`/work/${nextProject.slug}`}>
             {nextProject.name} <span aria-hidden="true">→</span>
