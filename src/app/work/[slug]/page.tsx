@@ -10,6 +10,7 @@ import { BotResults } from "@/components/BotResults";
 import { ProjectFigure } from "@/components/ProjectFigure";
 import { QueueResults } from "@/components/QueueResults";
 import { parseBotResults } from "@/lib/bot-results";
+import { socialImage } from "@/data/profile";
 import { projectStudies, type EngineeringSection } from "@/data/projects";
 
 type StudyPageProps = { params: Promise<{ slug: string }> };
@@ -27,21 +28,22 @@ export async function generateMetadata({ params }: StudyPageProps): Promise<Meta
   if (!project) return {};
 
   const title = `${project.name} · ${project.title}`;
+  const description = project.metaDescription;
   return {
     title,
-    description: project.preview,
+    description,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       title,
-      description: project.preview,
+      description,
       url: `/work/${project.slug}`,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630 }]
+      images: [socialImage]
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: project.preview,
-      images: ["/opengraph-image"]
+      description,
+      images: [socialImage]
     }
   };
 }
@@ -89,7 +91,7 @@ export default async function StudyPage({ params }: StudyPageProps) {
             <div className="project-actions">
               {project.source && (
                 <OutboundLink className="plain-link" href={project.source} event="project_source" properties={{ project: project.name }}>
-                  {project.sourceLabel ?? "View on GitHub"} <span aria-hidden="true">↗</span>
+                  View source on GitHub <span aria-hidden="true">↗</span>
                 </OutboundLink>
               )}
               {project.download && (

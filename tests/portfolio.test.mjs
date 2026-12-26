@@ -6,6 +6,21 @@ import { parseBotResults, runsPerPair } from "../src/lib/bot-results.ts";
 
 const csv = readFileSync("public/projects/chain-reaction/results.csv", "utf8");
 
+test("each project has a distinct search description and valid evidence links", () => {
+  const descriptions = new Set();
+  for (const { slug, metaDescription, source, demo, sections } of projectStudies) {
+    assert.ok(metaDescription.trim(), slug);
+    assert.ok(!descriptions.has(metaDescription), slug);
+    descriptions.add(metaDescription);
+    const links = [demo, ...sections.map(({ evidence }) => evidence)].filter(Boolean);
+    for (const link of links) {
+      assert.ok(link.label.trim(), slug);
+      assert.equal(new URL(link.url).protocol, "https:", slug);
+    }
+    if (source) assert.equal(new URL(source).protocol, "https:", slug);
+  }
+});
+
 test("every study has a unique route and its local assets exist", () => {
   const slugs = new Set(projectStudies.map(({ slug }) => slug));
   assert.equal(slugs.size, projectStudies.length);

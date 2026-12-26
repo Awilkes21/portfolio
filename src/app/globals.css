@@ -154,7 +154,6 @@ a[href^="http"] span, a[href^="mailto"] span, a[href$=".pdf"] span {
   line-height: 1.45;
   text-wrap: balance;
 }
-.bio span { display: block; }
 .intro-links { justify-content: center; margin-top: .6rem; }
 .history section { border-top: var(--double); padding-block: 1.3rem 2.5rem; }
 .history h2 { margin-bottom: 1.4rem; }
@@ -170,9 +169,8 @@ a[href^="http"] span, a[href^="mailto"] span, a[href$=".pdf"] span {
   padding-inline: clamp(1rem, 2vw, 1.9rem);
   font-size: 1.025rem;
 }
-.project:nth-child(even) { border-left: 1px solid var(--rule); padding-right: 0; }
-.project:nth-child(odd) { padding-left: 0; }
-.project:nth-child(n+3) { border-top: 1px solid var(--rule); padding-top: 1.4rem; }
+.project:first-child { padding-left: 0; }
+.project:nth-child(2) { border-left: 1px solid var(--rule); padding-right: 0; }
 .project img { display: block; width: 100%; height: auto; margin-bottom: 1rem; }
 .project h3 { font-size: clamp(2rem, 3.2vw, 2.9rem); margin-bottom: .65rem; }
 .project a { display: flex; align-items: center; justify-content: space-between; font-weight: 400; }
@@ -184,6 +182,26 @@ a[href^="http"] span, a[href^="mailto"] span, a[href$=".pdf"] span {
 .project p, .description, .footer-main p { text-wrap: pretty; }
 .stack, .period { color: var(--gray); font: .91rem/1.5 var(--mono); letter-spacing: 0; text-wrap: balance; }
 .project .stack { margin-top: auto; padding-top: .7rem; }
+/* Lead with two case studies, then use the same column alignment as Experience. */
+@media (width > 46rem) {
+  .project:nth-child(n+3) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 23% 29% 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    border-top: 1px solid var(--rule);
+    padding: 1.5rem 0 0;
+  }
+  .project:nth-child(n+3) img { grid-row: span 2; width: 90%; margin: 0; }
+  .project:nth-child(n+3) h3 {
+    grid-row: span 2;
+    padding-right: 1rem;
+    font-size: clamp(1.55rem, 2.45vw, 2rem);
+  }
+  .project:nth-child(n+3) a { justify-content: start; }
+  .project:nth-child(n+3) .stack { margin-top: 0; }
+}
 .spread a { text-decoration: underline; }
 .job {
   display: grid;
@@ -203,7 +221,7 @@ a[href^="http"] span, a[href^="mailto"] span, a[href$=".pdf"] span {
   text-wrap: balance;
 }
 .description { font-size: 1.025rem; }
-.job .stack { grid-column: 3; margin-top: .65rem; }
+.job .description p + p { margin-top: .6rem; }
 .spread { display: grid; grid-template-columns: 52% 1fr; align-items: baseline; }
 .history .spread h2 { margin-bottom: 0; }
 .spread .description { margin-top: .4rem; }
@@ -302,7 +320,7 @@ figcaption a { display: inline-block; }
   .job { grid-template-columns: 1fr auto; }
   .employer { grid-area: 1 / 1; }
   .period { grid-area: 1 / 2; }
-  .description, .job .stack { grid-column: 1 / -1; }
+  .description { grid-column: 1 / -1; }
   .description { margin-top: .75rem; }
 }
 @media (max-width: 46rem) {
@@ -314,7 +332,6 @@ figcaption a { display: inline-block; }
   .intro { padding-block: 2rem .9rem; }
   .intro h1 { font-size: 13vw; }
   .bio { margin-top: 1rem; }
-  .bio span { display: inline; }
   .intro-links, .site-footer nav { gap: 1.4rem; font-size: .88rem; }
   .project-list, .job, .spread, .footer-main, .study-body section { display: block; }
   .history section { padding-block: 1rem 1.6rem; }
@@ -328,11 +345,11 @@ figcaption a { display: inline-block; }
   }
   .project img { margin-bottom: .75rem; }
   .project h3 { font-size: min(8vw, 2.2rem); margin-bottom: .4rem; }
+  .project:nth-child(n+3) h3 { font-size: 1.6rem; }
   .project .stack { padding-top: .65rem; }
   .stack, .period { font-size: .86rem; }
   .employer { padding-right: 0; }
   .period { margin-top: .4rem; }
-  .job .stack { margin-top: .75rem; }
   .footer-main h2, .study-body h2 { margin-bottom: .8rem; padding-right: 0; }
   .footer-email { font-size: 8vw; }
   .footer-main p { padding: 0; margin-bottom: 1rem; }
@@ -341,6 +358,7 @@ figcaption a { display: inline-block; }
   .study-lead { font-size: 1.08rem; margin-block: 1rem; }
 }
 @media (max-width: 27rem) {
+  .profession { font-size: min(6.5vw, 1.4rem); }
   .theme-toggle { justify-content: flex-end; }
   .theme-toggle span {
     position: absolute;

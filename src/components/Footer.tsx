@@ -8,7 +8,7 @@ export function Footer() {
         <div className="footer-main">
           <div>
             <h2>Contact</h2>
-            <p>I’m interested in full-stack software engineering roles.</p>
+            <p>I’m open to full-stack and backend software engineering roles.</p>
           </div>
           <div>
             <OutboundLink className="footer-email" href={`mailto:${profile.email}`} event="contact">

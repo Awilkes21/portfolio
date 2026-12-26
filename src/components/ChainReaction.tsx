@@ -15,12 +15,12 @@ export function Gameplay() {
       </video>
       <figcaption>
         <a href={files + "/chain-reaction.mp4"}>Watch gameplay (27s)</a>
-        {" · "}The opening move on seed 9 and the Expert bot’s last two shots on seed 1.
+        {" · "}An opening circuit and the Expert bot’s final two shots on the hardest difficulty.
       </figcaption>
       <details>
-        <summary>How to replay the opening on Windows</summary>
-        <p>On 64-bit Windows, extract the ZIP and open ChainReaction.exe. Choose New Run, select Standard, type 9 and click Play Seed.
-          A new run replaces the current save.</p>
+        <summary>Replay the opening on Windows</summary>
+        <p>Extract the ZIP on 64-bit Windows and open ChainReaction.exe. Starting a new run replaces the current save.
+          Choose New Run, select Standard, enter 9 and click Play Seed.</p>
         <p>Click Charged 4 and right-click Twin 4. Move Bias one socket right, then place Dynamo in the first
           lower socket and click its OUT jack. Drag Fork just after Gain. The preview should read 66.
           Press Space to fire.</p>
@@ -40,9 +40,9 @@ export function EngineDiagram() {
           Resolve signals<br /> and energy costs
         </div>
         <div><strong>Godot</strong>Animate pulses</div>
-        <div><strong>Lab</strong>Compare scores</div>
+        <div><strong>Test runner</strong>Check predictions</div>
       </div>
-      <figcaption>With the same state and inputs, both paths produce the same ordered events and score.</figcaption>
+      <figcaption>Given the same starting state and moves, the game and test runner produce the same score and events in the same order.</figcaption>
     </figure>
   );
 }

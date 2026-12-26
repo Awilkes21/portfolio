@@ -10,14 +10,14 @@ export default function Home() {
     <main className="container portfolio" id="main-content" tabIndex={-1}>
       <section className="intro" id="home" aria-labelledby="name">
         <h1 id="name">{profile.name}</h1>
-        <p className="profession">Software Engineer</p>
+        <p className="profession">{profile.role}</p>
         <p className="bio">
-          I build web applications and APIs for simulation engineers.{" "}
-          <span>Outside work, I analyze baseball data and design games.</span>
+          At Radiance Technologies, I build web applications and APIs that help
+          engineers compare simulation results and move data between tools.
         </p>
         <div className="intro-links">
           <OutboundLink href={`mailto:${profile.email}`} event="contact" properties={{ location: "intro" }}>
-            Email <span aria-hidden="true">↗</span>
+            Email me <span aria-hidden="true">↗</span>
           </OutboundLink>
           <OutboundLink href={profile.github} event="contact" properties={{ location: "intro", label: "GitHub" }}>
             GitHub <span aria-hidden="true">↗</span>
@@ -30,7 +30,7 @@ export default function Home() {
 
       <div className="history">
         <section className="projects" id="projects" aria-labelledby="projects-heading">
-          <h2 id="projects-heading">Projects</h2>
+          <h2 id="projects-heading">Personal projects</h2>
           <div className="project-list">
             {featuredProjects.map((project, index) => (
               <article className="project" key={project.slug}>
@@ -56,7 +56,7 @@ export default function Home() {
 
         <section id="experience" aria-labelledby="experience-heading">
           <h2 id="experience-heading">Experience</h2>
-          <div>
+          <div id="skills">
             {experiences.map((experience) => (
               <article className="job" key={experience.period}>
                 <div className="employer">
@@ -64,8 +64,9 @@ export default function Home() {
                   <p className="role">{experience.role}</p>
                 </div>
                 <p className="period">{experience.period}</p>
-                <p className="description">{experience.description}</p>
-                {experience.technologies && <p className="stack" id="skills">{experience.technologies}</p>}
+                <div className="description">
+                  {experience.details.map((detail) => <p key={detail}>{detail}</p>)}
+                </div>
               </article>
             ))}
           </div>
@@ -78,8 +79,9 @@ export default function Home() {
             <p className="role">B.S. in Computer Science · May&nbsp;2024</p>
             <p className="description">Specialization in Artificial Intelligence</p>
             <p className="description">
-              Senior capstone · <Link href={`/work/${capstone.slug}`}>{capstone.name} <span aria-hidden="true">→</span></Link>
+              Team capstone · <Link href={`/work/${capstone.slug}`}>{capstone.name} <span aria-hidden="true">→</span></Link>
             </p>
+            <p className="description">{capstone.preview}</p>
           </div>
         </section>
       </div>

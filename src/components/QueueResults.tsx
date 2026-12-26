@@ -2,12 +2,12 @@ export function QueueResults() {
   return (
     <figure className="queue-results">
       <table>
-        <caption>Two ways to check the waiting list</caption>
+        <caption>Queue search results in two simulations</caption>
         <thead>
           <tr>
             <th scope="col">Queue</th>
-            <th scope="col">First 100 only</th>
-            <th scope="col">Rotating group</th>
+            <th scope="col">First 100</th>
+            <th scope="col">Rotating search</th>
           </tr>
         </thead>
         <tbody>
@@ -24,9 +24,9 @@ export function QueueResults() {
         </tbody>
       </table>
       <figcaption>
-        All players joined at once. The larger queue had 900 players with the same rating.
-        The smaller queue used randomly generated ratings from 800 to 2,400. Each simulation allowed 120 checks,
-        one per second. Wait times include only players who found a match. All runs used seed 424242.
+        All players joined at once. I ran 120 checks, one per simulated second, with the same
+        starting queue for each search. The smaller queue used random ratings from 800 to 2,400.
+        Wait times cover matched players only and exclude the ready check.
       </figcaption>
     </figure>
   );
