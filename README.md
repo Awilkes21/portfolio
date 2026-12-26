@@ -2,10 +2,10 @@
 
 Live site: https://awilkes.dev
 
-A personal site for Andrew Wilkes with selected engineering work, case studies,
+A personal site for Andrew Wilkes with four featured projects, a capstone,
 employment history, and contact links. Projects and their case studies live in
 `src/data/projects.ts`. Roles and profile details are in `src/data/experience.ts`
-and `src/data/profile.ts`. The design and review log is in [REDESIGN.md](REDESIGN.md).
+and `src/data/profile.ts`. [REDESIGN.md](REDESIGN.md) records the initial design review.
 
 ## Tech Stack
 
@@ -20,7 +20,7 @@ and `src/data/profile.ts`. The design and review log is in [REDESIGN.md](REDESIG
 Install dependencies:
 
 ```bash
-npm install
+npm ci
 ```
 
 Start the local development server:
@@ -29,13 +29,15 @@ Start the local development server:
 npm run dev
 ```
 
-Run lint checks:
+Run the linter and portfolio data tests with Node 22.13 or newer.
 
 ```bash
 npm run lint
+npm test
 ```
 
-Create a production build:
+Create a production build. The build reads the Chain Reaction results from
+`public/projects/chain-reaction/results.csv` to generate the win-rate chart.
 
 ```bash
 npm run build
@@ -43,9 +45,10 @@ npm run build
 
 ## Deployment
 
-This project is ready for Vercel. Push the repository to GitHub, import it in
-Vercel, and use the default Next.js framework settings. Vercel will install
-dependencies with `npm install` and build the site with `npm run build`.
+GitHub Actions runs lint, tests and a production build on pull requests and
+pushes to `main`. Vercel hosts the production site. Check the deployment
+separately from CI and verify the project pages and downloads at
+`https://awilkes.dev`.
 
 Web Analytics is integrated with `@vercel/analytics`. Enable Web Analytics from
 the Vercel project dashboard so visits and page views appear in Vercel.

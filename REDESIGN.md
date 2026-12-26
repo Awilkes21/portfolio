@@ -1,5 +1,10 @@
 # Portfolio redesign
 
+This is the review of the first redesign. Its measurements apply to that
+version. The current site supports light and dark themes and links to five
+case studies. The Leftovers page covers my work on accounts, profiles and
+saved recipes.
+
 ## Audit
 
 - The original homepage opened with a full-height introduction, a second summary, and counts for projects and jobs. It took a scroll to see evidence of the work.
