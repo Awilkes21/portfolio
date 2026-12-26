@@ -186,6 +186,7 @@ a[href^="http"] span, a[href^="mailto"] span, a[href$=".pdf"] span {
 .project-details { padding-top: .7rem; }
 /* Lead with two case studies, then use the same column alignment as Experience. */
 @media (width > 46rem) {
+  .project:nth-child(-n+2) .project-details { margin-top: auto; }
   .project:nth-child(n+3) {
     grid-column: 1 / -1;
     display: grid;

@@ -1,7 +1,7 @@
 export const profile = {
   name: "Andrew Wilkes",
   role: "Full-Stack & Backend Engineer",
-  description: "Andrew Wilkes builds web apps and APIs at Radiance Technologies. His projects include real-time scheduling, matchmaking and baseball analytics.",
+  description: "Andrew Wilkes builds web apps and APIs at Radiance Technologies. His personal projects include Axiom for booking esports practices and Relay for baseball analytics.",
   email: "contact@awilkes.dev",
   github: "https://github.com/Awilkes21",
   linkedIn: "https://www.linkedin.com/in/andrewdwilkes/",

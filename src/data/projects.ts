@@ -278,5 +278,5 @@ export const capstone: ProjectStudy = {
   ]
 };
 
-export const featuredProjects = [axiom, matchmaking, relay, chainReaction];
+export const featuredProjects = [axiom, relay, matchmaking, chainReaction];
 export const projectStudies = [...featuredProjects, capstone];
