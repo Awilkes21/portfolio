@@ -1,0 +1,259 @@
+/* The wide panel follows the desktop game. At tablet width the scope moves below the circuit. */
+h1,.cell b,#fire { font-synthesis:none; font-weight:800 }
+@media(max-width:980px) {
+  #results { grid-row:4/6; min-height:190px }
+}
+@media(max-width:640px) {
+  #results { display:block; padding:12px; min-height:150px }
+  #verdict { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px }
+  #verdict strong { font-size:19px }
+  #verdict span { font-size:11px }
+  #ledger button { padding-inline:6px; grid-template-columns:23px 1fr 42px 69px; font-size:11px }
+  #ledger b { font-size:15px }
+}
+body:after { opacity:.05 }
+#grid { row-gap:18px }
+@media(max-width:1130px) {
+  :root { --pad:10px; --gap:7px }
+  header { gap:16px }
+  button { padding-inline:9px }
+  #spares .chip { column-gap:4px; font-size:13px }
+  #spares .chip em { font-size:15px }
+  #spares { gap:7px }
+  .socket .chip { padding:2px }
+  .socket:before { width:9px; height:9px; left:-6px }
+  .jack { width:17px; height:17px; right:-5px; border-width:3px }
+  .chip em { margin-inline:13% }
+  .vacant:after { display:none }
+  .small,.context { font-size:13px }
+  #screen { font-size:13px; padding:8px }
+  #hand { gap:9px }
+  .cell { padding:3px; font-size:12px }
+  #fire kbd { display:none }
+  #route { font-size:12px }
+}
+@media(min-width:981px) and (max-height:870px) {
+  :root { --pad:clamp(8px,1.25vh,11px); --gap:7px }
+  .shell { padding-block:3px; max-width:1250px }
+  nav,footer { padding-block:4px 7px }
+  #grid { padding-block:12px; row-gap:16px }
+  .row { margin-bottom:6px }
+  #wave { height:clamp(40px,6vh,54px) }
+  #screen { padding:6px }
+  #signal strong { font-size:33px }
+  #fire { height:54px }
+  #forecast { margin:7px 0 }
+  #strip { min-height:50px }
+  #spares { height:103px }
+  .context { min-height:32px; padding-top:4px }
+  .cell { height:92px }
+  .cell b { font-size:38px }
+  .meter { padding-block:5px 13px }
+  #total { height:35px }
+  #lamps i { height:32px }
+  #switches button { min-height:34px }
+  .tools button { min-height:30px }
+  .power { margin:8px 0 4px }
+}
+@media(min-width:981px) and (max-height:765px) {
+  :root { --pad:8px; --gap:6px }
+  .shell { max-width:1180px }
+  nav { font-size:13px }
+  #grid { padding-block:10px; row-gap:10px }
+  #bay .row,#scope .row { margin-bottom:6px }
+  #wave { height:37px }
+  #spares { height:94px }
+  #fire { height:48px }
+  .cell { height:83px; font-size:12px }
+  .cell small { font-size:11px }
+  .cell b { font-size:34px }
+  #strip { min-height:48px }
+  h1 { font-size:28px }
+  .row,button { min-height:30px }
+}
+@media(max-width:980px) {
+  .shell { width:min(100vw,900px); padding-block:0 }
+  nav,footer { padding:8px 15px }
+  header { padding-inline:19px!important; gap:12px }
+  .legend { font-size:11px }
+  .stages { min-width:156px; padding-left:12px }
+  #lamps { gap:5px }
+  #lamps i { width:18px; height:30px }
+  .shots { font-size:12px }
+  #total { height:32px }
+  #quota { font-size:25px }
+  .meter { padding-inline:12px; font-size:12px }
+  #bay { grid-column:1/-1; grid-row:3 }
+  #strip { grid-row:2; min-height:48px; padding:7px 18px!important; font-size:14px }
+  #bench { grid-column:1/-1; grid-row:4; display:flex; gap:12px; align-items:center }
+  #bench .row { margin:0; flex-direction:column; align-items:flex-start; width:145px }
+  #spares { grid-template-columns:repeat(4,1fr); grid-template-rows:1fr; flex:1; height:56px }
+  #spares .vacant:nth-child(n+5) { display:none }
+  #spares:has(.chip:nth-child(n+5)) { grid-template-columns:repeat(3,1fr); height:104px; grid-template-rows:1fr 1fr }
+  #inputs { grid-column:1/-1; grid-row:5 }
+  #scope { grid-column:1/-1; grid-row:6; display:grid; grid-template-columns:15fr 30fr 25fr 23fr;
+    grid-template-rows:auto 12px auto; column-gap:14px; row-gap:5px; align-items:center }
+  #scope .row { grid-row:1/4; flex-direction:column; margin:0; justify-content:space-between; align-items:stretch }
+  #scope h2 { font-size:15px; text-align:center; margin:0 0 4px }
+  #screen { grid-column:2; grid-row:1/4; display:grid; grid-template-columns:1fr 1fr; align-items:center }
+  #wave { height:36px; margin:0 }
+  #preview { font-size:28px }
+  #counts { display:none }
+  #math { grid-column:span 2; margin-top:4px }
+  .power,#forecast { margin:0; font-size:13px }
+  #fire { grid-column:4; grid-row:1/4; height:100% }
+  #grid { padding-block:14px }
+  .socket .chip { font-size:13px }
+  .chip em { font-size:20px }
+  .chip small { font-size:12px }
+  .cell { font-size:14px; height:103px }
+  .cell b { font-size:43px }
+  .context { font-size:15px }
+}
+@media(min-width:761px) and (max-width:829px) {
+  h1 { font-size:21px }
+  .shots { font-size:10px }
+  .tools button { font-size:12px }
+}
+@media(max-width:760px) {
+  :root { --pad:8px; --gap:5px }
+  header { display:grid; grid-template-columns:1fr auto auto; gap:6px 14px }
+  h1 { font-size:20px }
+  .stages { border:0; padding:0; min-width:0; grid-column:2/-1; display:flex; align-items:center; gap:10px }
+  .legend b { display:block; margin:3px 0 }
+  #switches { margin:0 }
+  #switches button { font-size:15px; min-height:36px }
+  .meter { grid-row:2; grid-column:1; padding:5px 10px 11px; font-size:10px }
+  #total { height:25px }
+  #quota { font-size:20px }
+  .shots { grid-row:2; grid-column:2; font-size:10px }
+  #lamps { margin-top:3px }
+  #lamps i { width:16px; height:25px; border-width:2px }
+  #lamps i.lit { box-shadow:inset 0 0 0 3px #ff7137 }
+  .tools { grid-row:2; grid-column:3; flex-direction:row }
+  #strip { font-size:13px; gap:5px }
+  #prompt { padding:0 8px }
+  #spares { grid-template-columns:repeat(3,1fr) }
+  #spares .vacant:nth-child(n+4) { display:none }
+  #spares:has(.chip:nth-child(n+4)) { height:104px; grid-template-rows:1fr 1fr }
+  #spares:has(.chip:nth-child(n+4)) .vacant { display:block }
+  #route { visibility:hidden; max-width:1px; white-space:nowrap }
+  #grid { column-gap:2%; padding:12px 5px; row-gap:14px }
+  .port { font-size:11px }
+  .port b { font-size:16px }
+  .port i { width:15px; height:15px; border-width:3px }
+  .socket .chip { font-size:11px }
+  .chip em { font-size:16px }
+  .chip small { font-size:10px }
+  .socket:before,.jack,.empty .jack,.socket.empty:before { width:10px; height:10px; border-width:2px; box-sizing:border-box; font-size:0 }
+  .jack:after { inset:-6px }
+  #scope { column-gap:8px }
+  #fire i { width:13px }
+  #forecast { font-size:12px }
+  h2 { font-size:16px }
+  .cell { font-size:12px; height:92px }
+  .cell b { font-size:36px }
+  button { font-size:13px }
+  .vacant { font-size:11px }
+}
+@media(max-width:590px) {
+  :root { --pad:7px; --gap:4px }
+  body { font-size:14px }
+  footer,nav { font-size:12px; gap:12px; padding:7px 10px }
+  footer { font-size:10px; letter-spacing:0 }
+  footer span:last-child { display:none }
+  header { grid-template-columns:1fr auto auto; gap:6px 10px; padding:7px 12px!important }
+  header:before,header:after,#strip:after,#strip:before { display:none }
+  h1 { font-size:18px; letter-spacing:0 }
+  h1 img { width:39px; margin:0 3px 0 -4px }
+  .stages { gap:6px }
+  #switches { gap:4px }
+  .legend { font-size:10px; letter-spacing:0 }
+  .tools { flex-direction:column; gap:3px }
+  .tools button { min-height:25px; padding:4px 7px; font-size:11px }
+  .meter { align-self:stretch; min-width:119px; padding-inline:7px }
+  .rail { inset-inline:7px }
+  #strip { padding:6px!important; min-height:58px }
+  #strip button { font-size:11px; padding:5px 7px }
+  #prompt { padding-inline:7px 0; font-size:12px; border-left-width:3px }
+  .row { margin-bottom:6px; min-height:30px; gap:6px }
+  button { font-size:12px; min-height:32px; padding:5px 8px }
+  #field { overflow:hidden }
+  #grid { padding:11px 3px; grid-template-columns:.68fr repeat(6,1fr) .72fr; column-gap:2.35%; row-gap:16px }
+  .socket { aspect-ratio:auto; height:clamp(56px,14vw,72px) }
+  .socket .chip { font-size:clamp(8px,2.2vw,11px); padding:1px; border-width:1px }
+  .socket .chip strong { letter-spacing:-.35px }
+  .chip em { margin:0; font-size:clamp(11px,3.3vw,16px) }
+  .chip small { font-size:clamp(8px,2.1vw,10px); letter-spacing:-.5px }
+  .jack,.socket:before,.socket.empty:before,.empty .jack { width:6px; height:6px; border-width:1px; box-shadow:0 0 0 1px #0a1116; left:-3px }
+  .jack,.empty .jack { right:-3px; left:auto; pointer-events:none }
+  .port { font-size:9px }
+  .port b { font-size:13px }
+  .port i { width:12px; height:12px; border-width:2px }
+  .context { gap:4px; font-size:12px; padding-top:5px; min-height:29px }
+  .context button { font-size:11px; padding-inline:7px; min-height:32px }
+  #bench { gap:7px }
+  #bench .row { min-height:0; width:auto }
+  #bench .small { display:none }
+  #spares { height:46px; gap:4px }
+  #spares .chip { font-size:clamp(9px,2.4vw,12px); padding:1px; column-gap:3px; grid-template-columns:35% auto }
+  #spares .chip em { font-size:clamp(10px,2.7vw,14px) }
+  #spares .chip small { font-size:10px }
+  #inputs { padding-bottom:4px }
+  #linkValue { font-size:12px }
+  #hand { gap:8px; padding:4px 2px 8px }
+  .cell { font-size:clamp(9px,2.6vw,12px); padding:2px; height:clamp(82px,21vw,96px); border-width:1px }
+  .cell small { padding:1px 2px; font-size:10px }
+  .cell b { font-size:31px }
+  .cell.chosen { outline-width:2px }
+  .link { inset:auto 1px 1px; min-height:24px; font-size:10px }
+  #scope { grid-template-columns:1.2fr 1fr 1fr; grid-template-rows:26px 22px 9px 27px; gap:3px 9px }
+  #scope .row { grid-row:1; grid-column:1/3; flex-direction:row; align-items:center }
+  #scope h2 { margin:0; font-size:14px }
+  #trace { min-height:25px; font-size:11px }
+  #screen { grid-row:2/5; grid-column:1; padding:4px; font-size:10px }
+  #math { margin-top:2px; font-size:clamp(9px,2.5vw,12px) }
+  #wave { height:28px }
+  #preview { font-size:22px }
+  #fire { grid-column:3; grid-row:1/5; font-size:23px; padding-inline:4px; gap:3px }
+  #fire i { width:10px; height:16px; background-size:6px 100%; background-image:linear-gradient(90deg,#11161b 50%,transparent 50%) }
+  .power { font-size:11px; letter-spacing:0 }
+  #bars i { height:8px }
+  #forecast { font-size:11px }
+  dialog { padding:13px; font-size:14px }
+  table { font-size:12px }
+  td,th { padding:3px }
+  .hit { font-size:11px }
+}
+@media(max-width:365px) {
+  h1 { font-size:16px }
+  h1 img { width:32px }
+  .stages .legend { font-size:9px; letter-spacing:-.25px }
+  header { gap:5px }
+  #switches button { padding-inline:6px }
+  .tools button { padding-inline:5px }
+  #spares .chip em { font-size:9px }
+  #spares .chip { column-gap:1px }
+  #bench h2 { font-size:12px }
+  #grid { column-gap:2% }
+  .chip small { font-size:7px }
+  .socket .chip strong { font-size:7px }
+  .cell strong { letter-spacing:-.4px }
+  #hand { gap:6px }
+  .cell small { font-size:9px }
+  #scope { column-gap:5px }
+  #scope h2 { font-size:12px }
+  #fire i { display:none }
+  .power { font-size:10px }
+  #prompt { font-size:11px }
+}
+@media(max-width:590px) and (max-height:750px) {
+  :root { --pad:5px }
+  #grid { padding-block:7px; row-gap:12px }
+  #strip { min-height:46px }
+  .cell { height:76px }
+  #spares { height:41px }
+  #scope { grid-template-rows:25px 17px 8px 24px }
+  .context { min-height:25px }
+  footer,nav { padding-block:4px }
+}

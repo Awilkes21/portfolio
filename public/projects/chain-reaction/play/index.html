@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14191d">
+  <meta name="description" content="Wire a two-track machine, link input cells and fire a chain reaction. Three playable challenges from the desktop game.">
+  <title>Chain Reaction · Play the demo</title>
+  <link rel="icon" href="./pulse.svg">
+  <link rel="stylesheet" href="./console.css">
+  <link rel="stylesheet" href="./responsive.css">
+  <link rel="modulepreload" href="./_framework/dotnet.js">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+<div class="shell">
+  <nav>
+    <a href="https://awilkes.dev/">← Portfolio</a>
+    <a href="https://github.com/Awilkes21/chain-reaction">GitHub ↗</a>
+    <a href="https://awilkes.dev/projects/chain-reaction/ChainReaction-win-x64.zip">Download for Windows ↓</a>
+  </nav>
+  <div id="boot" role="status"><strong>CHAIN REACTION</strong> Powering up the circuit… <noscript>Enable JavaScript and WebAssembly to play.</noscript></div>
+  <main hidden>
+    <header class="metal">
+      <h1><img src="./pulse.svg" alt=""><span>Chain<br>Reaction</span></h1>
+      <section class="stages" aria-label="Select a challenge">
+        <div class="legend">Challenge <b id="name"></b></div>
+        <div id="switches">
+          <button data-level="0" aria-label="Challenge 1, First light">01</button>
+          <button data-level="1" aria-label="Challenge 2, Overload">02</button>
+          <button data-level="2" aria-label="Challenge 3, Brownout">03</button>
+        </div>
+      </section>
+      <section class="meter" aria-label="Quota progress">
+        <div>Output<output id="total"></output></div>
+        <div>Quota<strong id="quota"></strong></div>
+        <div class="rail"><i id="projected"></i><i id="progress"></i></div>
+      </section>
+      <div class="shots">Shots left<div id="lamps"></div></div>
+      <div class="tools">
+        <button id="audio" aria-label="Sound" aria-pressed="false">Sound off</button>
+        <button id="help">Guide</button>
+      </div>
+    </header>
+    <section id="bay" class="metal">
+      <div class="row"><h2>Patch bay</h2><span class="small" id="route">Signal flows left to right →</span>
+        <button id="undo">↶ Undo</button><button id="reset">Restart</button></div>
+      <div id="field"><svg id="wires" aria-hidden="true"></svg><div id="grid"></div></div>
+      <div class="context" id="context"></div>
+    </section>
+    <section class="metal" id="scope">
+      <div class="row"><h2 id="monitor">Shot preview</h2><button id="trace">Inspect</button></div>
+      <div id="screen">
+        <div id="signal"><strong id="preview"></strong><span id="counts"></span></div>
+        <svg id="wave" viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+        <div id="math"></div>
+      </div>
+      <div class="power"><span id="power"></span><b id="left"></b></div>
+      <div id="bars"></div><div id="forecast"></div>
+      <button id="fire"><i></i><span>Fire</span><kbd>Space</kbd><i></i></button>
+    </section>
+    <section id="inputs" class="metal">
+      <div class="row"><h2>Input cells</h2><span id="linkValue"></span><button id="redraw">Redraw</button></div>
+      <div id="hand"></div>
+    </section>
+    <section id="bench" class="metal">
+      <div class="row"><h2>Bench</h2><span class="small">Drag or tap a part, then a socket</span></div>
+      <div id="spares"></div>
+    </section>
+    <section id="results" class="metal" hidden>
+      <div id="verdict"></div>
+      <div id="ledger"></div>
+    </section>
+    <section class="metal" id="strip">
+      <div id="prompt" role="status"></div>
+      <button id="hint">Hint</button><button id="solution">Solution</button>
+    </section>
+  </main>
+  <footer><span>Standard &nbsp; / &nbsp; Seed 09</span><span id="status"></span><span>Browser demo</span></footer>
+</div>
+<dialog aria-labelledby="title">
+  <div class="row"><h2 id="title"></h2><button id="close" aria-label="Close">Close ×</button></div>
+  <div id="content" tabindex="0"></div>
+</dialog>
+<div id="tip" role="tooltip" hidden></div>
+</body>
+</html>

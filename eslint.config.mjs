@@ -5,7 +5,7 @@ const eslintConfig = [
   ...nextVitals,
   ...nextTypescript,
   {
-    ignores: [".next/**", "out/**", "dist/**", "next-env.d.ts"]
+    ignores: [".next/**", "out/**", "dist/**", "next-env.d.ts", "public/projects/chain-reaction/play/_framework/**"]
   }
 ];
 
