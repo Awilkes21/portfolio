@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { OutboundLink } from "@/components/OutboundLink";
+import { ProjectDemoLink } from "@/components/ProjectDemoLink";
 import { experiences } from "@/data/experience";
 import { profile } from "@/data/profile";
 import { capstone, featuredProjects } from "@/data/projects";
@@ -48,7 +49,10 @@ export default function Home() {
                   </Link>
                 </h3>
                 <p>{project.preview}</p>
-                <p className="stack">{project.stack}</p>
+                <div className="project-details">
+                  <p className="stack">{project.stack}</p>
+                  <ProjectDemoLink project={project} />
+                </div>
               </article>
             ))}
           </div>

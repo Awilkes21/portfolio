@@ -88,7 +88,7 @@ section, footer { scroll-margin-top: 1.25rem; }
   border-bottom: var(--double);
 }
 nav, .intro-links, .project-actions { gap: clamp(1.25rem, 2.6vw, 2.25rem); }
-nav a, .intro-links a, .project-actions a, .back-link, .footer-credit a {
+nav a, .intro-links a, .project-actions a, .demo-link, .back-link, .footer-credit a {
   display: inline-flex;
   align-items: center;
   gap: .24em;
@@ -173,15 +173,17 @@ a[href^="http"] span, a[href^="mailto"] span, a[href$=".pdf"] span {
 .project:nth-child(2) { border-left: 1px solid var(--rule); padding-right: 0; }
 .project img { display: block; width: 100%; height: auto; margin-bottom: 1rem; }
 .project h3 { font-size: clamp(2rem, 3.2vw, 2.9rem); margin-bottom: .65rem; }
-.project a { display: flex; align-items: center; justify-content: space-between; font-weight: 400; }
-.project a::after { content: ""; position: absolute; inset: 0; }
-.project a:focus-visible { outline: none; }
-.project a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 4px; }
-.project a span { font-size: .8em; margin-left: .35em; }
-.project a:hover { text-decoration: none; }
+.project h3 a { display: flex; align-items: center; justify-content: space-between; font-weight: 400; }
+.project h3 a::after { content: ""; position: absolute; inset: 0; }
+.project h3 a:focus-visible { outline: none; }
+.project h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 4px; }
+.project h3 a span { font-size: .8em; margin-left: .35em; }
+.project h3 a:hover { text-decoration: none; }
+/* Keep the demo independently clickable above the full-card case study link. */
+.demo-link { position: relative; color: var(--accent); font-weight: 600; }
 .project p, .description, .footer-main p { text-wrap: pretty; }
 .stack, .period { color: var(--gray); font: .91rem/1.5 var(--mono); letter-spacing: 0; text-wrap: balance; }
-.project .stack { margin-top: auto; padding-top: .7rem; }
+.project-details { padding-top: .7rem; }
 /* Lead with two case studies, then use the same column alignment as Experience. */
 @media (width > 46rem) {
   .project:nth-child(n+3) {
@@ -199,8 +201,7 @@ a[href^="http"] span, a[href^="mailto"] span, a[href$=".pdf"] span {
     padding-right: 1rem;
     font-size: clamp(1.55rem, 2.45vw, 2rem);
   }
-  .project:nth-child(n+3) a { justify-content: start; }
-  .project:nth-child(n+3) .stack { margin-top: 0; }
+  .project:nth-child(n+3) h3 a { justify-content: start; }
 }
 .spread a { text-decoration: underline; }
 .job {
@@ -346,7 +347,7 @@ figcaption a { display: inline-block; }
   .project img { margin-bottom: .75rem; }
   .project h3 { font-size: min(8vw, 2.2rem); margin-bottom: .4rem; }
   .project:nth-child(n+3) h3 { font-size: 1.6rem; }
-  .project .stack { padding-top: .65rem; }
+  .project-details { padding-top: .65rem; }
   .stack, .period { font-size: .86rem; }
   .employer { padding-right: 0; }
   .period { margin-top: .4rem; }

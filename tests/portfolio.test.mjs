@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { featuredProjects, projectStudies } from "../src/data/projects.ts";
 import { parseBotResults, runsPerPair } from "../src/lib/bot-results.ts";
@@ -12,12 +12,41 @@ test("each project has a distinct search description and valid evidence links", 
     assert.ok(metaDescription.trim(), slug);
     assert.ok(!descriptions.has(metaDescription), slug);
     descriptions.add(metaDescription);
-    const links = [demo, ...sections.map(({ evidence }) => evidence)].filter(Boolean);
+    const links = sections.map(({ evidence }) => evidence).filter(Boolean);
+    if (demo) {
+      assert.ok(demo.label.trim(), slug);
+      if (demo.url.startsWith(`/projects/${slug}/`)) {
+        assert.ok(existsSync("public" + demo.url), slug);
+      } else {
+        assert.equal(new URL(demo.url).protocol, "https:", slug);
+      }
+    }
     for (const link of links) {
       assert.ok(link.label.trim(), slug);
       assert.equal(new URL(link.url).protocol, "https:", slug);
     }
     if (source) assert.equal(new URL(source).protocol, "https:", slug);
+  }
+});
+
+test("demo links open the sample schedule, pitch comparison and browser game", () => {
+  const demos = Object.fromEntries(featuredProjects.map(p => [p.slug, p.demo?.url]));
+  assert.equal(demos.axiom, "https://axiom.awilkes.dev/");
+  const comparison = new URL(demos.relay);
+  assert.equal(comparison.origin, "https://relay.awilkes.dev");
+  assert.deepEqual(Object.fromEntries(comparison.searchParams), {
+    view: "compare", pitcher_id: "592332", section: "location_delta",
+    a_start: "2026-03-27", a_end: "2026-08-01", b_start: "2026-08-07", b_end: "2026-09-23"
+  });
+  const game = "public/projects/chain-reaction/play";
+  assert.equal(demos["chain-reaction"], "/projects/chain-reaction/play/index.html");
+  const html = readFileSync(game + "/index.html", "utf8");
+  for (const [, path] of html.matchAll(/(?:href|src)="\.\/([^"]+)"/g)) {
+    assert.ok(existsSync(game + "/" + path), path);
+  }
+  const framework = readdirSync(game + "/_framework");
+  for (const name of ["Circuit", "Console", "dotnet.native"]) {
+    assert.equal(framework.filter(f => f.startsWith(name + ".") && f.endsWith(".wasm")).length, 1, name);
   }
 });
 

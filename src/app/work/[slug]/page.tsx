@@ -8,6 +8,7 @@ import { OutboundLink } from "@/components/OutboundLink";
 import { EngineDiagram, Gameplay } from "@/components/ChainReaction";
 import { BotResults } from "@/components/BotResults";
 import { ProjectFigure } from "@/components/ProjectFigure";
+import { ProjectDemoLink } from "@/components/ProjectDemoLink";
 import { QueueResults } from "@/components/QueueResults";
 import { parseBotResults } from "@/lib/bot-results";
 import { socialImage } from "@/data/profile";
@@ -89,6 +90,7 @@ export default async function StudyPage({ params }: StudyPageProps) {
           <p className="stack">{project.stack}</p>
           {(project.source || project.download || project.demo) && (
             <div className="project-actions">
+              <ProjectDemoLink project={project} />
               {project.source && (
                 <OutboundLink className="plain-link" href={project.source} event="project_source" properties={{ project: project.name }}>
                   View source on GitHub <span aria-hidden="true">↗</span>
@@ -98,11 +100,6 @@ export default async function StudyPage({ params }: StudyPageProps) {
                 <a className="plain-link" href={project.download} download>
                   Download for Windows · 75 MB <span aria-hidden="true">↓</span>
                 </a>
-              )}
-              {project.demo && (
-                <OutboundLink className="plain-link" href={project.demo.url} event="project_demo" properties={{ project: project.name }}>
-                  {project.demo.label} <span aria-hidden="true">↗</span>
-                </OutboundLink>
               )}
             </div>
           )}

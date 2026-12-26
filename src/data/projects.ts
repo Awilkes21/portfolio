@@ -41,6 +41,7 @@ const axiom: ProjectStudy = {
     "I built Axiom so esports captains can manage their rosters, find opponents and negotiate practice matches. A captain can see who’s free for the whole practice before sending an invitation. Once both sides agree, the match appears on both teams’ schedules.",
   stack: "Next.js, TypeScript, Express, PostgreSQL, Socket.IO",
   source: "https://github.com/Awilkes21/axiom/tree/MVP",
+  demo: { url: "https://axiom.awilkes.dev/", label: "Try the read-only demo" },
   cover: {
     src: "/projects/axiom.webp",
     width: 1344,
@@ -95,8 +96,8 @@ const relay: ProjectStudy = {
   stack: "React, TypeScript, Python, FastAPI, DuckDB",
   source: "https://github.com/Awilkes21/Relay",
   demo: {
-    url: "https://relay-pfvu.onrender.com/?view=compare&pitcher_id=592332&a_start=2026-03-27&a_end=2026-08-01&b_start=2026-08-07&b_end=2026-09-23&section=location_delta",
-    label: "Live demo · Pitch locations"
+    url: "https://relay.awilkes.dev/?view=compare&pitcher_id=592332&a_start=2026-03-27&a_end=2026-08-01&b_start=2026-08-07&b_end=2026-09-23&section=location_delta",
+    label: "Compare pitch locations"
   },
   cover: {
     src: "/projects/relay-profile.webp",
@@ -206,6 +207,7 @@ const chainReaction: ProjectStudy = {
     "Players build circuits to reach a target score in three shots. An early bot won all 1,000 games I ran on Classic difficulty. When I tested the first move on its own, the same bot missed all 56 chances to clear the opening round in one shot.",
   stack: "C#, .NET, Godot, WebAssembly",
   source: "https://github.com/Awilkes21/chain-reaction/tree/demo",
+  demo: { url: "/projects/chain-reaction/play/index.html", label: "Play in browser" },
   download: "/projects/chain-reaction/ChainReaction-win-x64.zip",
   cover: "gameplay",
   sections: [
